@@ -1,6 +1,7 @@
 pub mod count;
 pub mod facet;
 pub mod info;
+pub mod optimize;
 pub mod query;
 pub mod retrieve;
 pub mod scroll;
@@ -166,6 +167,8 @@ impl EdgeShard {
             wal: parking_lot::Mutex::new(wal),
             segments: LockedSegmentHolder::new(segments),
         };
+
+        shard.optimize_all_segments_blocking()?;
 
         Ok(shard)
     }
